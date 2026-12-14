@@ -1,5 +1,6 @@
-import time
 import json
+import time
+
 import numpy as np
 
 
@@ -23,24 +24,23 @@ class Task:
     def to_json(self) -> str:
         return json.dumps(
             {
-                'a' : self.a,
-                'b' : self.b,
-                'x' : self.x,
-                'size': self.size,
-                'identifier' : self.identifier
+                "a": self.a,
+                "b": self.b,
+                "x": self.x,
+                "size": self.size,
+                "identifier": self.identifier,
             }
         )
 
     @staticmethod
-    def from_json(text:str) -> "Task":
+    def from_json(text: str) -> Task:
         pass
 
-    def __eq__(self, other: "Task") -> bool:
-        return(
+    def __eq__(self, other: Task) -> bool:
+        return (
             self.identifier == other.identifier,
             self.size == other.size,
-            np.allclose(self.a,other.a),
-            np.allclose(self.b,other.b),
-            np.allclose(self.x,other.x)
+            np.allclose(self.a, other.a),
+            np.allclose(self.b, other.b),
+            np.allclose(self.x, other.x),
         )
-
