@@ -6,16 +6,13 @@ from manager import QueueClient
 class Minion(QueueClient):
     def __init__(self):
         super().__init__()
-
+        
         while True:
-            try:
-                self.task = self.task_queue.get()
-            except Empty:
-                print("Minion - job fini")
-                break
+            self.task = self.task_queue().get()
             self.task.work()
-            self.result_queue.put(self.task)
-        print("Minion - job done")
+            self.result_queue().put(self.task)
+            print(f"Minion - tâche {self.task.identifier} finie")
+        print("Minion - travail terminé")
 
 
 if __name__ == "__main__":
