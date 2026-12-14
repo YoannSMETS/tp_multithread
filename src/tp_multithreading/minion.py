@@ -1,12 +1,10 @@
-from queue import Empty
-
 from manager import QueueClient
 
 
 class Minion(QueueClient):
     def __init__(self):
         super().__init__()
-        
+
         while True:
             self.task = self.task_queue().get()
             self.task.work()
