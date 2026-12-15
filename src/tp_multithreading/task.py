@@ -24,9 +24,9 @@ class Task:
     def to_json(self) -> str:
         return json.dumps(
             {
-                "a": self.a,
-                "b": self.b,
-                "x": self.x,
+                "a": self.a.tolist(),
+                "b": self.b.tolist(),
+                "x": self.x.tolist(),
                 "size": self.size,
                 "identifier": self.identifier,
             }
@@ -34,13 +34,32 @@ class Task:
 
     @staticmethod
     def from_json(text: str) -> Task:
-        pass
+        data = json.loads(text)
+        a = np.array(data["a"])
+        b = np.array(data["b"])
+        x = np.array(data["x"])
+        identifier = np.array(data["identifier"])
+        size = np.array(data["size"])
+
+        task = Task(identifier=identifier, size=size)
+        task.a = a
+        task.b = b
+        task.x = x
+
+        return task
 
     def __eq__(self, other: Task) -> bool:
         return (
-            self.identifier == other.identifier,
-            self.size == other.size,
-            np.allclose(self.a, other.a),
-            np.allclose(self.b, other.b),
-            np.allclose(self.x, other.x),
+            self.identifier == other.identifier
+            and self.size == other.size
+            and np.allclose(self.a, other.a)
+            and np.allclose(self.b, other.b)
+            and np.allclose(self.x, other.x)
         )
+
+
+if __name__ == "__main__":
+    a = Task()
+    txt = a.to_json()
+    b = Task.from_json(txt)
+    print(a == b)
