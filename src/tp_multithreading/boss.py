@@ -1,6 +1,5 @@
 import numpy as np
 from manager import QueueClient
-
 from task import Task
 
 
